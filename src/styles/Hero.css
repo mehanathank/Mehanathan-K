@@ -1,16 +1,18 @@
+/* ═══════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════ */
 .hero {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 48px;
+  justify-content: flex-start;
   padding: 110px 60px 70px;
   position: relative;
   overflow: hidden;
   background: var(--bg);
 }
 
-/* Subtle dot grid */
+/* ── Dot grid background ─────────────────── */
 .hero-bg-grid {
   position: absolute; inset: 0;
   background-image: radial-gradient(circle, rgba(93, 211, 182, 0.18) 1px, transparent 1px);
@@ -18,13 +20,14 @@
   opacity: 0.4;
   pointer-events: none;
   animation: grid-drift 20s linear infinite;
+  z-index: 0;
 }
 @keyframes grid-drift {
   0%   { background-position: 0 0; }
   100% { background-position: 36px 36px; }
 }
 
-/* Ambient floating orbs */
+/* ── Ambient orbs ────────────────────────── */
 .hero-orb {
   position: absolute;
   border-radius: 50%;
@@ -32,6 +35,7 @@
   filter: blur(80px);
   opacity: 0;
   animation: orb-appear 1.2s ease forwards, orb-float 8s ease-in-out infinite;
+  z-index: 0;
 }
 .hero-orb-1 {
   width: 560px; height: 560px;
@@ -58,7 +62,64 @@
   50%       { transform: translate(20px, -20px) scale(1.05); }
 }
 
-.hero-content { flex: 1; max-width: 580px; position: relative; z-index: 1; }
+/* ═══════════════════════════════════════════
+   CINEMATIC PORTRAIT  (right side, full height)
+═══════════════════════════════════════════ */
+.hero-portrait-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 52%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  /* cinematic look: slight desaturation + contrast boost */
+  filter: contrast(1.1) brightness(0.85) saturate(0.65);
+}
+
+/* Left-to-right gradient — blends portrait into bg so text stays readable */
+.hero-portrait-fade-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--bg)                  0%,
+    rgba(6, 14, 13, 0.82)     22%,
+    rgba(6, 14, 13, 0.45)     45%,
+    rgba(6, 14, 13, 0.08)     70%,
+    transparent               100%
+  );
+}
+
+/* Bottom vignette — blends into next section */
+.hero-portrait-fade-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--bg)              0%,
+    rgba(6, 14, 13, 0.6)  14%,
+    transparent            40%
+  );
+}
+
+/* ═══════════════════════════════════════════
+   HERO TEXT CONTENT
+═══════════════════════════════════════════ */
+.hero-content {
+  flex: 1;
+  max-width: 560px;
+  position: relative;
+  z-index: 2;   /* above portrait */
+}
 
 .hero-greeting {
   display: inline-flex;
@@ -112,18 +173,15 @@
   margin-bottom: 40px;
   line-height: 1.8;
 }
+
 .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
 .hero-socials { display: flex; gap: 12px; }
 
 /* Primary button shimmer */
-.hero-btn-glow {
-  position: relative;
-  overflow: hidden;
-}
+.hero-btn-glow { position: relative; overflow: hidden; }
 .hero-btn-glow::after {
   content: '';
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
   background-size: 200% 100%;
   animation: btn-shimmer 2.5s ease-in-out infinite;
@@ -139,97 +197,7 @@
 .hero-social-icon:nth-child(2) { transition-delay: 40ms; }
 .hero-social-icon:nth-child(3) { transition-delay: 80ms; }
 
-/* Photo */
-.hero-visual { flex: 0 0 auto; position: relative; z-index: 1; }
-
-.hero-photo-ring {
-  position: relative;
-  width: 300px;
-  height: 340px;
-  animation: float-photo 6s ease-in-out infinite;
-}
-@keyframes float-photo {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-10px); }
-}
-
-.hero-photo-bg {
-  position: absolute;
-  inset: 6px;
-  border-radius: 20px;
-  object-fit: cover;
-  object-position: center top;
-  transform: translate(14px, 14px);
-  filter: blur(16px) brightness(0.75) saturate(130%);
-  opacity: 0.65;
-  z-index: 0;
-}
-
-.hero-photo-ring::after {
-  content: '';
-  position: absolute;
-  top: -12px; left: -12px;
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  background: var(--gradient);
-  z-index: 2;
-  box-shadow: 0 4px 14px rgba(93, 211, 182, 0.5);
-  animation: dot-spin 4s ease-in-out infinite;
-}
-@keyframes dot-spin {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  50%       { transform: rotate(180deg) scale(1.2); }
-}
-
-.hero-photo-inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
-  padding: 4px;
-  background: var(--gradient);
-  box-shadow: 0 20px 56px rgba(93, 211, 182, 0.2);
-  animation: border-glow 4s ease-in-out infinite;
-}
-@keyframes border-glow {
-  0%, 100% { box-shadow: 0 20px 56px rgba(93, 211, 182, 0.2); }
-  50%       { box-shadow: 0 20px 72px rgba(93, 211, 182, 0.38); }
-}
-
-.hero-photo {
-  width: 100%;
-  height: 100%;
-  border-radius: 17px;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
-
-/* Floating skill badges */
-.hero-badge {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent2);
-  background: rgba(6, 14, 13, 0.88);
-  border: 1px solid rgba(93, 211, 182, 0.35);
-  border-radius: 20px;
-  padding: 6px 12px;
-  backdrop-filter: blur(10px);
-  white-space: nowrap;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.45);
-  z-index: 3;
-}
-.hero-badge i { color: var(--accent1); font-size: 0.8rem; }
-.hero-badge-1 { top: 10%;    left: -70px; }
-.hero-badge-2 { bottom: 20%; left: -60px; }
-.hero-badge-3 { top: 50%;   right: -65px; }
-
-/* Scroll cue */
+/* ── Scroll cue ──────────────────────────── */
 .scroll-down {
   position: absolute;
   bottom: 36px; left: 50%;
@@ -240,6 +208,7 @@
   animation: bounce 2.2s ease-in-out infinite;
   opacity: 0.6;
   transition: opacity 0.3s;
+  z-index: 2;
 }
 .scroll-down:hover { opacity: 1; }
 @keyframes bounce {
@@ -247,16 +216,45 @@
   50%       { transform: translateX(-50%) translateY(9px); }
 }
 
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
 @media (max-width: 900px) {
-  .hero { flex-direction: column; padding: 110px 24px 70px; text-align: center; }
+  .hero {
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 24px 70px;
+    text-align: center;
+    min-height: 100vh;
+  }
+
+  /* On mobile portrait fills the full section as a background */
+  .hero-portrait-wrap {
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+  }
+
+  /* Stronger bottom fade on mobile so text is readable */
+  .hero-portrait-fade-left {
+    background: linear-gradient(
+      to bottom,
+      transparent          0%,
+      rgba(6,14,13,0.5)   40%,
+      var(--bg)            80%
+    );
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding-top: 420px;   /* push text below the face */
+  }
+
   .hero-intro { margin: 0 auto 40px; }
   .hero-buttons, .hero-socials { justify-content: center; }
   .hero-greeting { margin-left: auto; margin-right: auto; }
-  .hero-visual { order: -1; }
-  .hero-photo-ring { width: 220px; height: 260px; }
-  .hero-badge-1, .hero-badge-2 { left: -50px; font-size: 0.68rem; }
-  .hero-badge-3 { right: -50px; font-size: 0.68rem; }
 }
-@media (max-width: 500px) {
-  .hero-badge { display: none; }
+
+@media (max-width: 480px) {
+  .hero-content { padding-top: 320px; }
 }

@@ -14,15 +14,6 @@ const fadeUp = {
   })
 };
 
-const fadeLeft = {
-  hidden: { opacity: 0, x: -30 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: i * 0.12 }
-  })
-};
-
 export default function Hero() {
   const [text, setText] = useState('');
   const [titleIndex, setTitleIndex] = useState(0);
@@ -57,61 +48,39 @@ export default function Hero() {
   return (
     <section id="hero" className="hero">
       <div className="hero-bg-grid" />
-
-      {/* Floating ambient orbs */}
       <div className="hero-orb hero-orb-1" />
       <div className="hero-orb hero-orb-2" />
       <div className="hero-orb hero-orb-3" />
 
+      {/* ── Cinematic full-height portrait ── */}
+      <div className="hero-portrait-wrap">
+        <img src={photo} alt="Mehanathan K" className="hero-portrait-img" />
+        {/* left-to-right fade so text side stays readable */}
+        <div className="hero-portrait-fade-left" />
+        {/* bottom vignette */}
+        <div className="hero-portrait-fade-bottom" />
+      </div>
+
+      {/* ── Text content ── */}
       <div className="hero-content">
-        <motion.p
-          className="hero-greeting"
-          variants={fadeUp}
-          custom={0}
-          initial="hidden"
-          animate="visible"
-        >
+        <motion.p className="hero-greeting" variants={fadeUp} custom={0} initial="hidden" animate="visible">
           Hello, World! 👋
         </motion.p>
 
-        <motion.h1
-          className="hero-name"
-          variants={fadeUp}
-          custom={1}
-          initial="hidden"
-          animate="visible"
-        >
+        <motion.h1 className="hero-name" variants={fadeUp} custom={1} initial="hidden" animate="visible">
           Mehanathan <span className="gradient-text">K</span>
         </motion.h1>
 
-        <motion.div
-          className="hero-title-wrapper"
-          variants={fadeUp}
-          custom={2}
-          initial="hidden"
-          animate="visible"
-        >
+        <motion.div className="hero-title-wrapper" variants={fadeUp} custom={2} initial="hidden" animate="visible">
           <span>{text}</span><span className="cursor">|</span>
         </motion.div>
 
-        <motion.p
-          className="hero-intro"
-          variants={fadeUp}
-          custom={3}
-          initial="hidden"
-          animate="visible"
-        >
+        <motion.p className="hero-intro" variants={fadeUp} custom={3} initial="hidden" animate="visible">
           I am a Computer Science Engineering student passionate about building full stack web
           applications and solving algorithmic problems.
         </motion.p>
 
-        <motion.div
-          className="hero-buttons"
-          variants={fadeUp}
-          custom={4}
-          initial="hidden"
-          animate="visible"
-        >
+        <motion.div className="hero-buttons" variants={fadeUp} custom={4} initial="hidden" animate="visible">
           <a href="#projects" className="btn btn-primary hero-btn-glow">
             <i className="fas fa-code" /> View Projects
           </a>
@@ -120,13 +89,7 @@ export default function Hero() {
           </a>
         </motion.div>
 
-        <motion.div
-          className="hero-socials"
-          variants={fadeUp}
-          custom={5}
-          initial="hidden"
-          animate="visible"
-        >
+        <motion.div className="hero-socials" variants={fadeUp} custom={5} initial="hidden" animate="visible">
           <a href="https://github.com/mehanathank" target="_blank" rel="noreferrer" className="social-icon hero-social-icon">
             <i className="fab fa-github" />
           </a>
@@ -138,44 +101,6 @@ export default function Hero() {
           </a>
         </motion.div>
       </div>
-
-      <motion.div
-        className="hero-visual"
-        variants={fadeLeft}
-        custom={2}
-        initial="hidden"
-        animate="visible"
-      >
-        <div className="hero-photo-ring">
-          <img src={photo} alt="" className="hero-photo-bg" />
-          <div className="hero-photo-inner">
-            <img src={photo} alt="Mehanathan K" className="hero-photo" />
-          </div>
-        </div>
-
-        {/* Floating badges around photo */}
-        <motion.div
-          className="hero-badge hero-badge-1"
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <i className="fas fa-code" /> Full Stack
-        </motion.div>
-        <motion.div
-          className="hero-badge hero-badge-2"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        >
-          <i className="fab fa-java" /> Java
-        </motion.div>
-        <motion.div
-          className="hero-badge hero-badge-3"
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        >
-          <i className="fas fa-brain" /> ML
-        </motion.div>
-      </motion.div>
 
       <a href="#about" className="scroll-down"><i className="fas fa-chevron-down" /></a>
     </section>
